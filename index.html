@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wesołych Świąt!</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh; overflow: hidden;
+      display: grid; place-items: center;
+      background: linear-gradient(#0b1d3a, #1f4068);
+      font-family: Georgia, serif;
+    }
+    .kartka {
+      background: #fffaf0; color: #7a1420; text-align: center;
+      max-width: 420px; margin: 20px; padding: 40px 30px;
+      border: 6px double #b3202e; border-radius: 16px;
+    }
+    .choinka { font-size: 80px; }
+    p { color: #333; font-size: 18px; line-height: 1.6; }
+    button {
+      background: #b3202e; color: white; border: 0; border-radius: 8px;
+      padding: 12px 20px; font-size: 16px; cursor: pointer;
+    }
+    .snieg {
+      position: fixed; top: -30px; color: white; pointer-events: none;
+      animation: spadanie linear forwards;
+    }
+    @keyframes spadanie { to { transform: translateY(110vh); } }
+  </style>
+</head>
+<body>
+  <main class="kartka">
+    <div class="choinka">🎄</div>
+    <h1>Wesołych Świąt<span id="imie"></span>!</h1>
+    <p id="zyczenia">Zdrowia, spokoju i dużo radości w gronie najbliższych.</p>
+    <button id="losuj">Wylosuj życzenia 🎁</button>
+  </main>
+
+  <script>
+    const zyczenia = [
+      "Zdrowia, spokoju i dużo radości w gronie najbliższych.",
+      "Ciepłych, rodzinnych Świąt i pysznych pierogów!",
+      "Samych trafionych prezentów i odpoczynku od komputera.",
+      "Niech Nowy Rok spełni Twoje marzenia!"
+    ];
+    let nr = 0;
+
+    document.getElementById("losuj").onclick = () => {
+      // losuje życzenia inne niż aktualne
+      nr = (nr + 1 + Math.floor(Math.random() * (zyczenia.length - 1))) % zyczenia.length;
+      document.getElementById("zyczenia").textContent = zyczenia[nr];
+    };
+
+    // imię z adresu, np. ?dla=Ania
+    const dla = new URLSearchParams(location.search).get("dla");
+    if (dla) document.getElementById("imie").textContent = ", " + dla;
+
+    setInterval(() => {
+      const s = document.createElement("div");
+      s.className = "snieg";
+      s.textContent = "❄";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.animationDuration = 4 + Math.random() * 5 + "s";
+      s.onanimationend = () => s.remove();
+      document.body.append(s);
+    }, 250);
+  </script>
+</body>
+</html>
